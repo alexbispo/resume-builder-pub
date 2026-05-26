@@ -1,0 +1,6 @@
+.venv/
+.DS_Store
+output/
+resumes/
+history/
+temp/
