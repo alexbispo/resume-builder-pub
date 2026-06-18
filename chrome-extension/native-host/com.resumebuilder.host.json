@@ -1,0 +1,9 @@
+{
+  "name": "com.resumebuilder.host",
+  "description": "Resume Builder native messaging host — delegates to claude -p locally",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://__EXTENSION_ID__/"
+  ]
+}

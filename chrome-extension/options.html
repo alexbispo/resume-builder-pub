@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Builder — Configurações</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      color: #202124;
+      background: #f8f9fa;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #5f6368;
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #5f6368;
+      margin: 28px 0 12px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #202124;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26,115,232,0.15);
+    }
+
+    .hidden { display: none !important; }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 9px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #saveBtn {
+      background: #1a73e8;
+      color: #fff;
+    }
+    #saveBtn:hover { background: #1557b0; }
+
+    #testBtn {
+      background: #f1f3f4;
+      color: #3c4043;
+    }
+    #testBtn:hover { background: #e8eaed; }
+
+    #status {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    #status.ok   { background: #e6f4ea; color: #137333; display: block; }
+    #status.err  { background: #fce8e6; color: #c5221f; display: block; }
+    #status.info { background: #e8f0fe; color: #1967d2; display: block; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>📄 Resume Builder</h1>
+    <p class="subtitle">Configurações do gerador de currículo local via Claude Code.</p>
+
+    <div class="section-title">Projeto</div>
+
+    <div class="field">
+      <label for="projectPath">Caminho do projeto resume-builder</label>
+      <input type="text" id="projectPath" placeholder="/Users/você/Projetos/resume-builder" />
+      <p class="hint">Caminho absoluto da pasta que contém <code>.claude/skills/</code> e <code>output/</code>.</p>
+    </div>
+
+    <div class="field">
+      <label for="linkedinPdfPath">Caminho do PDF do LinkedIn</label>
+      <input type="text" id="linkedinPdfPath" placeholder="/Users/você/Documents/linkedin_profile.pdf" />
+      <p class="hint">Exporte seu perfil no LinkedIn → "Mais" → "Salvar como PDF".</p>
+    </div>
+
+    <div class="field">
+      <label for="photoPath">Caminho da foto (opcional)</label>
+      <input type="text" id="photoPath" placeholder="/Users/você/Pictures/foto.jpg" />
+      <p class="hint">Será incorporada ao cabeçalho do currículo EU (80×95 px).</p>
+    </div>
+
+    <div class="section-title">Provedor de IA</div>
+
+    <div class="field">
+      <label for="provider">Provedor</label>
+      <select id="provider">
+        <option value="claude">Claude (padrão — requer claude login)</option>
+        <option value="ollama">Ollama (local, sem API key)</option>
+        <option value="lmstudio">LM Studio (local, sem API key)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="model">Modelo</label>
+      <input type="text" id="model" placeholder="claude-sonnet-4-5 (deixe vazio para padrão)" />
+      <p class="hint">Para Ollama: nome do modelo baixado (ex.: <code>llama3</code>). Para LM Studio: nome carregado.</p>
+    </div>
+
+    <div class="field hidden" id="portRow">
+      <label for="lmstudioPort">Porta do LM Studio</label>
+      <input type="number" id="lmstudioPort" value="1234" min="1" max="65535" />
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn">Salvar configurações</button>
+      <button id="testBtn">🔌 Testar conexão</button>
+    </div>
+
+    <div id="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

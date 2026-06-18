@@ -1,0 +1,13 @@
+{
+  "name": "resume-builder-native-host",
+  "version": "1.0.0",
+  "description": "Native Messaging host for Resume Builder Chrome Extension",
+  "main": "host.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node host.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
